@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanView - Modern Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Main navigation */
+        .main-nav {
+            background-color: rgba(25, 42, 86, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .main-nav.scrolled {
+            background-color: rgba(25, 42, 86, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-wrapper-sm {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4ecca3;
+        }
+        
+        #menu-button {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        #menu-button .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 3px 0;
+            transition: all 0.3s;
+        }
+        
+        /* Header */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+        
+        .img-absolute {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .wrapper {
+            text-align: center;
+            color: #fff;
+            z-index: 1;
+            padding: 0 20px;
+        }
+        
+        .wrapper h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .wrapper h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Main sections */
+        .content-wrapper, .content-wrapper-lg {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .content-wrapper-lg {
+            max-width: 1400px;
+        }
+        
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .grid-col-sm-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        .grid-col-md-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #192a56;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #4ecca3;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #4ecca3;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #4ecca3;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #4ecca3;
+        }
+        
+        .btn-outline-purple {
+            background-color: transparent;
+            color: #192a56;
+            border-color: #192a56;
+        }
+        
+        .btn-outline-purple:hover {
+            background-color: #192a56;
+            color: #fff;
+        }
+        
+        .btn-outline-teal {
+            background-color: transparent;
+            color: #4ecca3;
+            border-color: #4ecca3;
+        }
+        
+        .btn-outline-teal:hover {
+            background-color: #4ecca3;
+            color: #fff;
+        }
+        
+        /* Form */
+        .contact-form {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #4ecca3;
+            outline: none;
+        }
+        
+        .form-group label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #999;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus + label,
+        .form-group textarea:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 10px;
+            font-size: 12px;
+            background-color: #fff;
+            padding: 0 5px;
+            color: #4ecca3;
+        }
+        
+        /* Map */
+        #map {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #192a56;
+            color: #fff;
+            padding: 40px 0;
+        }
+        
+        .display-flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-links ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .social-links li {
+            margin-left: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #4ecca3;
+            transform: translateY(-3px);
+        }
+        
+        /* Animation classes */
+        .astonish {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .wrapper h1 {
+                font-size: 3rem;
+            }
+            
+            .wrapper h2 {
+                font-size: 1.3rem;
+            }
+            
+            .grid-col-md-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #menu-button {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(25, 42, 86, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.4s ease;
+            }
+            
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .wrapper h1 {
+                font-size: 2.5rem;
+            }
+            
+            .wrapper h2 {
+                font-size: 1.1rem;
+            }
+            
+            .display-flex-between {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-links {
+                margin-top: 20px;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="content-wrapper-sm">
+            <a href="#" class="navbar-brand">UrbanView</a>
+            <div id="menu-button">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#reserve">Reservations</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <img class="img-absolute" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="City view">
+        <div class="wrapper astonish animated fadeInDown">
+            <h1><strong>Urban</strong>View</h1>
+            <h2>A modern, responsive landing page<br>Created by Web Designs</h2>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main>
+        <div class="content-wrapper" id="about">
+            <img class="img-absolute" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="City buildings">
+            <div class="grid">
+                <div class="grid-col-sm-12 grid-col-md-6 astonish" data-animation="fadeInLeft">
+                    <h2 class="section-title">About UrbanView</h2>
+                    <p>UrbanView is a fully responsive and customizable landing page template. All images can easily be replaced from the HTML side, without having to dig through the CSS.</p>
+                    <p>The full version of this template is available on our platform and it comes with SASS files to provide quicker customization features for developers.</p>
+                    <p>JavaScript files are also included to enhance the user experience. Apart from the navigation script, they are all optional.</p>
+                </div>
+            </div>
+        </div>
+    
+        <div id="reserve" class="content-wrapper-lg text-center astonish" data-animation="zoomIn">
+            <h2 class="section-title">Discover New Horizons</h2>
+            <p>UrbanView is perfect for travel agencies and tour operators that want to showcase urban destinations. If you need a distinctive landing page with an artistic design that will attract customers, this template is ideal. Download it for free from our repository.</p>
+            <a href="https://example.com/download-template" class="btn btn-outline-purple" target="_blank">Download Template</a>
+        </div>
+    
+        <div class="content-wrapper" id="contact">
+            <img class="img-absolute" src="https://images.unsplash.com/photo-1496449903678-68ddcb189a24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="City lights">
+    
+            <form class="contact-form astonish" action="#" method="post" data-animation="fadeInRight">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="grid">
+                    <div class="grid-col-sm-12 grid-col-md-6">
+                        <div class="form-group">
+                            <input type="text" name="firstName" required placeholder=" ">
+                            <label for="firstName">First Name:</label>
+                        </div>
+                    </div>
+                    <div class="grid-col-sm-12 grid-col-md-6">
+                        <div class="form-group">
+                            <input type="text" name="lastName" required placeholder=" ">
+                            <label for="lastName">Last Name:</label>
+                        </div>
+                    </div>
+                    <div class="grid-col-sm-12">
+                        <div class="form-group">
+                            <input type="text" name="email" required placeholder=" ">
+                            <label for="email">Email:</label>
+                        </div>
+                    </div>
+                    <div class="grid-col-sm-12">
+                        <div class="form-group">
+                            <textarea name="message" required placeholder=" "></textarea>
+                            <label for="message">Message:</label>
+                        </div>
+                    </div>
+                </div>
+                <input class="btn btn-outline-teal" type="submit" value="Send">
+            </form>
+        </div>
+    
+        <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d12190.72418774326!2d-74.0060152!3d40.712728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1625152543923!5m2!1sen!2sus" allowfullscreen></iframe>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="content-wrapper-sm display-flex-between">
+            <small>&copy; Your Brand 2023. All rights reserved.</small>
+    
+            <div class="social-links">
+                <ul>
+                    <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                    <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fa fa-snapchat"></i></a></li>
+                    <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.getElementById('menu-button');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            // Scroll effect for navigation
+            window.addEventListener('scroll', function() {
+                const navElement = document.getElementById('main-nav');
+                if (window.scrollY > 50) {
+                    navElement.classList.add('scrolled');
+                } else {
+                    navElement.classList.remove('scrolled');
+                }
+            });
+
+            // Animation on scroll
+            const animatedElements = document.querySelectorAll('.astonish');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.classList.add('animated');
+                        const animationType = element.getAttribute('data-animation');
+                        if (animationType) {
+                            element.classList.add(animationType);
+                        }
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll();
+        });
+    </script>
+</body>
+</html>
